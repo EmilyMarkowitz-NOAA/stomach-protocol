@@ -187,7 +187,9 @@ dat_summary <- dat |>
 dat_summary |> 
   tidyr::pivot_wider(names_from = specimen_type, 
                      values_from = count, 
-                     id_cols = c(leg, common_name))
+                     id_cols = c(leg, common_name)) |> 
+  flextable::flextable() |> 
+  flextable::theme_zebra()
 
 dat_summary_total <- dat |> 
   dplyr::group_by(common_name, specimen_type) |> 
@@ -195,6 +197,12 @@ dat_summary_total <- dat |>
   dplyr::ungroup() |> 
   dplyr::arrange(common_name, specimen_type)
 
+dat_summary_total |> 
+  tidyr::pivot_wider(names_from = specimen_type, 
+                     values_from = count, 
+                     id_cols = c(common_name)) |> 
+  flextable::flextable() |> 
+  flextable::theme_zebra()
 
 ### Figures --------------------------------------------------------------------
 
@@ -272,6 +280,7 @@ figure_print <-
       fill = guide_legend(title.position = "top",
                           title.hjust = 0.5,
                           title.vjust = -0.5)) +
+  theme_bw() +
     ggplot2::theme(
       panel.grid.major.x = element_blank(),
       panel.border = element_rect(fill = NA,
